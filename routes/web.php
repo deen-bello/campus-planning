@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\FermerSallesController;
 use App\Http\Controllers\Admin\GroupController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CourseController;
@@ -18,6 +19,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('{group}/edit', [GroupController::class, 'edit'])->name('.edit');
         Route::put('{group}', [GroupController::class, 'update'])->name('.update');
         Route::delete('{group}', [GroupController::class, 'destroy'])->name('.destroy');
+    });
+
+    Route::middleware('can:manage-fermer-salles')->prefix('admin/fermer-salles')->name('admin.fermer-salles')->group(function () {
+        Route::get('/', [FermerSallesController::class, 'index']);
+        Route::post('/', [FermerSallesController::class, 'store'])->name('.store');
+        Route::delete('{fermerSalle}', [FermerSallesController::class, 'destroy'])->name('.destroy');
     });
 });
 

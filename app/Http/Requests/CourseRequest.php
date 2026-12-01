@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Enums\Room;
 use App\Enums\Weekday;
 use App\Models\Course;
+use App\Models\FermerSalles;
 use App\Models\User;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
@@ -84,6 +85,19 @@ class CourseRequest extends FormRequest
         return [
             function (Validator $validator): void {
                 if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                $reason = FermerSalles::query()
+                    ->where('room', $this->string('room'))
+                    ->value('reason');
+
+                if (is_string($reason)) {
+                    $validator->errors()->add(
+                        'room',
+                        "Cette salle est fermée ({$reason}). Choisissez une autre salle.",
+                    );
+
                     return;
                 }
 
