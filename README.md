@@ -74,4 +74,4 @@ git switch draft
 SENOU Mickael
 FADOU Léon
 TOSSOU Elysée
-BELO 
+BELLO Moufeed
