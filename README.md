@@ -71,3 +71,7 @@ La branche `draft` contient une solution de l'exercice des jours spéciaux. Cons
 ```bash
 git switch draft
 ```
+SENOU Mickael
+FADOU Léon
+TOSSOU Elysée
+BELO 
